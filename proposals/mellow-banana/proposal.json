@@ -34,7 +34,7 @@
       "h": "Todo el equipo en Notion",
       "p": "Proyectos, tráfico, reuniones y conocimiento en un solo lugar, sin doble trabajo."
     },
-    "price_note": "Cuatro etapas, tarifa fija. Empieza la semana del 7 de diciembre.",
+    "price_note": "Cuatro etapas. Empieza la semana del 7 de diciembre.",
     "show_price": false
   },
   "context": {
@@ -299,7 +299,7 @@
   },
   "proposal": {
     "title": "Lo que vamos a construir<br><em>y lo que cuesta.</em>",
-    "intro": "Cada etapa tiene su precio y todas suman una tarifa fija. <b>No es un servicio que se entrega: es un acompañamiento desde el diagnóstico hasta que el equipo trabaje en Notion sin nosotros.</b>",
+    "intro": "Cada etapa tiene su precio y juntas suman el total. <b>No es un servicio que se entrega: es un acompañamiento desde el diagnóstico hasta que el equipo trabaje en Notion sin nosotros.</b>",
     "currency": "USD",
     "phases": [
       {
