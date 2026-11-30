@@ -354,14 +354,16 @@ def sec_proposal(pg, P):
   cards = []
   for i, ph in enumerate(pr['phases']):
     tag = ph.get('tag', 'essential')
-    # Every phase is part of the fixed price. The tag only says how important it is.
+    # Every phase is part of the total. No tag by default: clients pay the whole proposal.
+    # Only a phase explicitly marked "optional" shows a label.
+    tag_html = f'<span class="sp-tag t-optional">{tag_lbl["optional"]}</span>' if tag == 'optional' else ''
     toggle = f'<span class="sp-lock">✓ {u["included_tag"]}</span>'
     dl = ''.join(f'<li>{rich(d if isinstance(d, str) else d["h"])}</li>' for d in ph.get('deliverables', []))
     wk = ph.get('weeks')
     cards.append(f'''<article class="sp" data-id="{esc(ph['id'])}" data-price="{ph['price']}" data-weeks="{wk or 0}" data-name="{esc(ph['name'])}">
       <div class="sp-h">
         <div class="sp-n">{i+1:02d}</div>
-        <div class="sp-t"><span class="sp-tag t-{tag}">{tag_lbl[tag]}</span><h3>{esc(ph['name'])}</h3>{f'<p>{rich(ph["summary"])}</p>' if ph.get('summary') else ''}</div>
+        <div class="sp-t">{tag_html}<h3>{esc(ph['name'])}</h3>{f'<p>{rich(ph["summary"])}</p>' if ph.get('summary') else ''}</div>
         <div class="sp-p"><div class="sp-amt">{fmt_money(ph['price'], cur)}</div><div class="sp-wk">{esc(ph.get('duration') or (f'{wk} {u["weeks"] if wk != 1 else u["week"]}' if wk else ''))}</div>{toggle}</div>
       </div>
       {sp_body(u, ph, dl)}

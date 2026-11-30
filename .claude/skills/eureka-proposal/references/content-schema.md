@@ -90,7 +90,7 @@ Text fields accept `<b>`, `<em>`, `<i>`, `<br>` and `<span class="hl">` (purple 
     "currency": "USD",
     "phases": [ {
       "id": "blueprint", "name": "Discovery and blueprint",
-      "tag": "essential",                // essential | recommended | optional (label only; every phase is in the fixed fee and shows "Included")
+      // no "tag": the client pays every phase. Add "tag": "optional" only when the team explicitly offers that phase as optional (shows an "Optional" label)
       "price": 500, "weeks": 1,          // weeks 0 if it runs in parallel; "duration" text overrides
       "illustration": "map",             // map (discovery, audit), build, scale (training)
       "summary": "We learn how CozmicGo runs today, review the workspace you started and agree on the structure before building.",   // one or two sentences

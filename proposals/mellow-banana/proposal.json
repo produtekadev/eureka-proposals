@@ -305,7 +305,6 @@
       {
         "id": "diagnostico",
         "name": "Diagnóstico y diseño con el equipo",
-        "tag": "essential",
         "price": 500,
         "weeks": 1,
         "summary": "Entendemos cómo trabaja cada equipo hoy y diseñamos con ustedes la estructura antes de construir nada.",
@@ -337,7 +336,6 @@
       {
         "id": "operacion",
         "name": "Proyectos, tráfico y tareas",
-        "tag": "essential",
         "price": 800,
         "weeks": 2,
         "summary": "Construimos el centro de la operación: los proyectos con sus fases, las tareas de cada equipo y el tráfico semanal, todo conectado.",
@@ -377,7 +375,6 @@
       {
         "id": "reuniones",
         "name": "Reuniones, entregas y conocimiento",
-        "tag": "recommended",
         "price": 400,
         "weeks": 1,
         "summary": "Llevamos a Notion lo que hoy pasa por fuera: las reuniones, el estado de cada entrega y el conocimiento de la consultora.",
@@ -405,7 +402,6 @@
       {
         "id": "adopcion",
         "name": "Entrenamiento y acompañamiento",
-        "tag": "essential",
         "price": 300,
         "weeks": 1,
         "summary": "Entrenamos a todo el equipo y nos quedamos cerca mientras Notion se vuelve su forma de trabajar.",

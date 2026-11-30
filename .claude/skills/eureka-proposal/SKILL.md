@@ -53,7 +53,7 @@ Every new proposal follows the CozmicGo page: same sections, same visual blocks,
 ### 4. A simple breakdown of scope and price
 
 - "What we'll build *and what it costs.*" with one intro line: each milestone has its price and they add up to one fixed fee.
-- One card per milestone: number, tag, title, price, weeks, "Included", a description of one or two sentences, 3 to 5 deliverable chips with titles of two or three words (the detail opens on the chip), up to three "Your part" chips, and one illustration.
+- One card per milestone: number, title, price, weeks, "Included" (no importance tag), a description of one or two sentences, 3 to 5 deliverable chips with titles of two or three words (the detail opens on the chip), up to three "Your part" chips, and one illustration.
 - Then the total block (weeks, 50/50 payment, transfer or card), "Included", "Not included" and the guarantee, as short lists.
 - No tables and no long paragraphs in this section.
 
@@ -71,7 +71,7 @@ Show a short read, then two lists: **what they asked for** and **what we recomme
 
 ### 3. Scope, price and duration (stop and confirm)
 
-Using the playbook, propose phases: name, tag (`essential`, `recommended`, `optional`), price, weeks, 3 to 6 deliverables. Show the total, deposit and payment schedule. Every phase is in one fixed total; tags only show importance.
+Using the playbook, propose phases: name, price, weeks, 3 to 6 deliverables. Show the total, deposit and payment schedule. Every phase is in one fixed total and the client pays the whole proposal, so phases carry no tag (no "essential" or "recommended"). Mark a phase `optional` only when the team explicitly wants to offer it as optional.
 
 Don't continue until the user confirms. Then confirm: projected start, valid-until (default two weeks), deposit % (default 50), and who prepares it (`data/team.json`).
 
