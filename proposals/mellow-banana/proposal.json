@@ -2,9 +2,11 @@
   "lang": "es",
   "client": {
     "company": "Mellow & Banana",
-    "contact": "Lina Buenahora",
-    "role": "",
-    "location": "Bogotá"
+    "contact": "Carlos Huertas",
+    "role": "Director General",
+    "location": "Bogotá",
+    "logo": "clients/mellow-banana.png",
+    "logo_height": 56
   },
   "prepared_by": [
     "paula",
@@ -27,7 +29,7 @@
   "cover": {
     "tag": "Propuesta de consultoría e implementación",
     "headline": "Un Notion que el equipo<br><em>sí quiera</em> <span class=\"hl\">usar.</span>",
-    "lede": "No les entregamos una herramienta: los acompañamos de principio a fin, diseñando con el equipo, construyendo todo en Notion y quedándonos hasta que sea su forma de trabajar. Basada en nuestra conversación del 25 de noviembre.",
+    "lede": "No les entregamos una herramienta: los acompañamos de principio a fin, diseñando con el equipo, construyendo todo en Notion y quedándonos hasta que sea su forma de trabajar.",
     "goal": {
       "h": "Todo el equipo en Notion",
       "p": "Proyectos, tráfico, reuniones y conocimiento en un solo lugar, sin doble trabajo."
@@ -76,7 +78,7 @@
     ],
     "quote": {
       "text": "Sí nos soñamos con poder volver muy eficiente la operación del equipo, pero en una herramienta que realmente nos guste usar.",
-      "who": "Equipo de Mellow & Banana"
+      "who": "Carlos Huertas, Director General"
     },
     "opportunity": "Ya dieron el primer paso: pagan Notion, tienen una persona en el equipo que lo está aprendiendo y saben lo que quieren resolver. Ahora es el momento de <b>construirlo con todo el equipo, para que Notion reemplace al Excel en lugar de sumarse a él.</b>"
   },
@@ -345,6 +347,10 @@
             "p": "Cada proyecto con su cliente, fase, fechas y responsables, y una plantilla que crea sus fases y tareas al abrirlo."
           },
           {
+            "h": "Histórico migrado",
+            "p": "Los proyectos que hoy están en el Excel pasan a Notion con su cliente, fase y fechas, para que el equipo empiece con todo en un solo lugar."
+          },
+          {
             "h": "Tareas y subtareas",
             "p": "Las tareas de cada fase con sus subtareas de la semana, cada una con responsable y fecha."
           },
@@ -441,7 +447,7 @@
     ],
     "excluded": [
       "Licencias de Notion",
-      "Migrar el histórico de proyectos y los archivos de Drive o Dropbox",
+      "Migrar archivos de Drive o Dropbox",
       "Módulo de ventas y procesos administrativos (quedan para una siguiente etapa)",
       "Agentes de IA personalizados e integraciones con otras herramientas (se definen en una siguiente etapa, sujetas a viabilidad técnica)",
       "Escribir todos los procesos de la consultora (los primeros los escribimos juntos; el resto, el equipo con la plantilla)",
