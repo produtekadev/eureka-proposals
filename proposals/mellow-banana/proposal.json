@@ -456,7 +456,8 @@
   },
   "payment": {
     "deposit_pct": 50,
-    "schedule": "50 % al aceptar (USD 1,000), 50 % contra entrega (USD 1,000). Por transferencia bancaria, o con tarjeta a través de Stripe con un cargo del 4 %."
+    "schedule": "50 % al aceptar (USD 1,000), 50 % contra entrega (USD 1,000). Por transferencia bancaria, o con tarjeta a través de Stripe con un cargo del 4 %.",
+    "stripe_url": "https://buy.stripe.com/cNicN4bildNW4yca4p6Ri1o"
   },
   "next_steps": [
     {
