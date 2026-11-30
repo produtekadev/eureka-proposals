@@ -813,7 +813,8 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
 .acc-note{font-size:.85rem;color:var(--muted);margin-top:10px}
 .acc-step p{color:var(--muted);font-size:.93rem;margin-top:10px}
 .acc-step .acc-btn{margin-top:14px}
-.acc-reset{margin-top:14px;font-size:.8rem;color:var(--muted);text-decoration:underline}
+.acc-reset{display:block;margin:18px 0 0 auto;padding:2px 4px;font-size:.7rem;color:var(--muted);opacity:.55;background:none;border:0;cursor:pointer}
+.acc-reset:hover,.acc-reset:focus-visible{opacity:1;text-decoration:underline}
 @media (max-width:760px){.acc-sum{grid-template-columns:1fr}.acc-grid{grid-template-columns:1fr}.acc-pay{grid-template-columns:1fr;gap:14px}.acc-bank dt{width:96px}.acc-sum,.acc-form{padding-left:18px;padding-right:18px}.acc-step{padding:18px}}
 .acc-stripe{border:1px solid var(--line);border-radius:10px;padding:14px}
 .acc-stripe .amt2{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -999,7 +1000,7 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
         <p>As soon as we receive your payment, we email you the next steps, including the link to book your kickoff.</p>
       </div>
     </div>
-    <button type="button" class="acc-reset" data-acc-reset>Reset (test only)</button>
+    <button type="button" class="acc-reset" data-acc-reset>Reset</button>
   </div>
 </div>
 

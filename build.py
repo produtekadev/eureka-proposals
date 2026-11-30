@@ -35,7 +35,7 @@ UI = {
     'book_btn': 'Book the kickoff →', 'from_there': 'We take it from there', 'from_there_text': 'As soon as we receive your payment, we email you the next steps, including the link to book your kickoff.',
     'pay_card': 'Pay with card →', 'card_amount': 'Amount with the {pct}% card fee', 'card_text': 'Secure payment through Stripe. The card fee is added to the deposit.',
     'card_soon': 'We send you the card payment link by email.',
-    'emailed': 'We also sent these details to', 'reset': 'Reset (test only)', 'demo': 'Demo data', 'copy': 'Copy',
+    'emailed': 'We also sent these details to', 'reset': 'Reset', 'demo': 'Demo data', 'copy': 'Copy',
     'err_name': 'Please add your full name.', 'err_email': 'Please add a valid email.', 'err_terms': 'Please accept the terms to continue.',
     'scope_selected': 'Scope and investment', 'client_logo': 'Client logo', 'we_did': 'What we did', 'your_part': 'Your part', 'illustrative': 'Illustrative view', 'see_details': 'See what each one includes', 'hover_hint': 'Hover or tap an item for details', 'accepted_scope': 'Accepted scope',
     'ready': 'Ready to', 'ready_em': 'start?',
@@ -60,7 +60,7 @@ UI = {
     'book_btn': 'Agendar kickoff →', 'from_there': 'Nosotros nos encargamos', 'from_there_text': 'Apenas recibamos tu pago, te enviamos por email los próximos pasos, incluido el enlace para agendar el kickoff.',
     'pay_card': 'Pagar con tarjeta →', 'card_amount': 'Monto con el recargo del {pct}% por tarjeta', 'card_text': 'Pago seguro a través de Stripe. El recargo por tarjeta se suma al anticipo.',
     'card_soon': 'Te enviamos el enlace de pago con tarjeta por email.',
-    'emailed': 'También enviamos estos datos a', 'reset': 'Reiniciar (solo prueba)', 'demo': 'Datos demo', 'copy': 'Copiar',
+    'emailed': 'También enviamos estos datos a', 'reset': 'Reiniciar', 'demo': 'Datos demo', 'copy': 'Copiar',
     'err_name': 'Agrega tu nombre completo.', 'err_email': 'Agrega un email válido.', 'err_terms': 'Acepta los términos para continuar.',
     'scope_selected': 'Alcance e inversión', 'client_logo': 'Logo de cliente', 'we_did': 'Qué hicimos', 'your_part': 'Tu parte', 'illustrative': 'Vista ilustrativa', 'see_details': 'Ver qué incluye cada uno', 'hover_hint': 'Pasa el cursor o toca un ítem para ver el detalle', 'accepted_scope': 'Alcance aceptado',
     'ready': '¿Listos para', 'ready_em': 'empezar?',
@@ -456,7 +456,7 @@ def sec_start(pg, P, company):
                     ('Read the terms', 'read_terms'), ('Accept and see payment details', 'submit'), ('Send the deposit', 'send_deposit'),
                     ('We take it from there', 'from_there'),
                     ('As soon as we receive your payment, we email you the next steps, including the link to book your kickoff.', 'from_there_text'),
-                    ('Reset (test only)', 'reset')]:
+                    ('>Reset<', 'reset')]:
     v = u[key]
     if en_s.startswith('>'):
       acc = acc.replace(en_s, f'>{v}<')
