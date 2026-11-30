@@ -1,0 +1,475 @@
+{
+  "lang": "es",
+  "client": {
+    "company": "Mellow & Banana",
+    "contact": "Lina Buenahora",
+    "role": "",
+    "location": "Bogotá"
+  },
+  "prepared_by": [
+    "paula",
+    "abel"
+  ],
+  "team": [],
+  "notion_page_id": "423c9f5c-dca8-8098-a4db-c2ba5efc40a0",
+  "clients": [
+    "visible",
+    "lili-pink",
+    "animalz",
+    "skandia",
+    "digital-seniority",
+    "henkel",
+    "toggl-hire"
+  ],
+  "date": "2026-11-30",
+  "valid_until": "2026-12-14",
+  "start": "Semana del 7 de diciembre",
+  "cover": {
+    "tag": "Propuesta de consultoría e implementación",
+    "headline": "Un Notion que el equipo<br><em>sí quiera</em> <span class=\"hl\">usar.</span>",
+    "lede": "No les entregamos una herramienta: los acompañamos de principio a fin, diseñando con el equipo, construyendo todo en Notion y quedándonos hasta que sea su forma de trabajar. Basada en nuestra conversación del 25 de noviembre.",
+    "goal": {
+      "h": "Todo el equipo en Notion",
+      "p": "Proyectos, tráfico, reuniones y conocimiento en un solo lugar, sin doble trabajo."
+    },
+    "price_note": "Cuatro etapas, tarifa fija. Empieza la semana del 7 de diciembre.",
+    "show_price": false
+  },
+  "context": {
+    "title": "Lo que<br><em>escuchamos.</em>",
+    "lede": "Mellow & Banana es una consultora de branding con 11 años construyendo marcas. Ya pagan Notion y pasaron allí el Excel de proyectos, pero hoy funciona casi igual que antes: <b>una tabla para ver el tráfico de los lunes, no el lugar donde el equipo trabaja cada día.</b>",
+    "stats": [
+      {
+        "n": "12",
+        "t": "personas en dos equipos de operación"
+      },
+      {
+        "n": "8",
+        "t": "personas que trabajarían en Notion"
+      },
+      {
+        "n": "1",
+        "t": "tráfico semanal para todos los proyectos, cada lunes"
+      }
+    ],
+    "pains_title": "Tres cosas que hoy <em>frenan</em> al equipo.",
+    "illustration": "too-many-apps",
+    "pains": [
+      {
+        "k": "Doble trabajo",
+        "h": "Un Excel, pero en Notion",
+        "it": "\"Terminamos haciendo doble trabajo porque hay que llevar información aquí al otro lado, revisar todo dos veces.\"",
+        "p": "El tráfico, los cronogramas para clientes y las actas se siguen armando a mano, en distintos lugares. Notion se volvió un paso más, no un paso menos."
+      },
+      {
+        "k": "Visibilidad",
+        "h": "Nadie sabe en qué va cada cosa",
+        "it": "\"Que yo pueda ver: esto ya quedó programado, esto no quedó programado, esto ya se mandó.\"",
+        "p": "El tráfico general no muestra las subtareas de cada equipo durante la semana, y el estado de parrillas, propuestas y correos vive en la cabeza de cada uno o en un buzón."
+      },
+      {
+        "k": "Adopción",
+        "h": "Nadie sabe cómo usarlo bien",
+        "it": "\"Estamos como un cliente con un trauma.\"",
+        "p": "Probaron Asana y otras herramientas y siempre volvieron al Excel, y la última vez recibieron una plataforma armada que nadie supo usar. Falta construirlo con el equipo, no para el equipo."
+      }
+    ],
+    "quote": {
+      "text": "Sí nos soñamos con poder volver muy eficiente la operación del equipo, pero en una herramienta que realmente nos guste usar.",
+      "who": "Equipo de Mellow & Banana"
+    },
+    "opportunity": "Ya dieron el primer paso: pagan Notion, tienen una persona en el equipo que lo está aprendiendo y saben lo que quieren resolver. Ahora es el momento de <b>construirlo con todo el equipo, para que Notion reemplace al Excel en lugar de sumarse a él.</b>"
+  },
+  "focus": {
+    "nav": "Objetivo",
+    "title": "Lo que cambia<br><em>para tu equipo.</em>",
+    "statement": "<b>Un solo lugar donde el equipo trabaja cada día: proyectos, tráfico, reuniones y conocimiento conectados, sin doble trabajo y diseñado con ustedes.</b>",
+    "dashboard": {
+      "title": "Tablero de dirección",
+      "crumb": [
+        "Mellow & Banana",
+        "Operación"
+      ],
+      "views": [
+        {
+          "t": "Resumen",
+          "icon": "dash"
+        },
+        {
+          "t": "Tráfico",
+          "icon": "list"
+        },
+        {
+          "t": "Proyectos",
+          "icon": "bars"
+        },
+        {
+          "t": "Equipo",
+          "icon": "users"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "type": "bars",
+            "title": "Proyectos por fase",
+            "icon": "bars",
+            "items": [
+              [
+                "Naming",
+                3,
+                "purple"
+              ],
+              [
+                "Estrategia",
+                4,
+                "magenta"
+              ],
+              [
+                "Diseño",
+                5,
+                "orange"
+              ],
+              [
+                "Entrega",
+                2,
+                "purple"
+              ]
+            ]
+          },
+          {
+            "type": "donut",
+            "title": "Tráfico de esta semana",
+            "icon": "donut",
+            "center": "34/52",
+            "center_label": "tareas",
+            "segments": [
+              [
+                "Hechas",
+                34,
+                "purple"
+              ],
+              [
+                "En curso",
+                11,
+                "amber"
+              ],
+              [
+                "Por empezar",
+                7,
+                "grey"
+              ]
+            ]
+          },
+          {
+            "type": "bars",
+            "title": "Rondas de feedback por proyecto",
+            "icon": "check",
+            "items": [
+              [
+                "Lumbre",
+                1,
+                "purple"
+              ],
+              [
+                "Nómada",
+                3,
+                "magenta"
+              ],
+              [
+                "Andina",
+                2,
+                "orange"
+              ],
+              [
+                "Verde",
+                4,
+                "magenta"
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "type": "list",
+            "title": "Proyectos en curso",
+            "icon": "list",
+            "items": [
+              {
+                "t": "Café Lumbre · Naming",
+                "s": "Entrega el viernes · 3 de 5 fases",
+                "pill": "A tiempo",
+                "status": "ok"
+              },
+              {
+                "t": "Nómada Hotel · Estrategia",
+                "s": "Taller con el cliente el jueves",
+                "pill": "En feedback",
+                "status": "rev"
+              },
+              {
+                "t": "Andina Kids · Diseño",
+                "s": "Parrilla de diciembre por subir",
+                "pill": "Pendiente",
+                "status": "pen"
+              },
+              {
+                "t": "Verde Vivo · Landscape",
+                "s": "Empieza la semana del 14",
+                "pill": "Planeación",
+                "status": "plan"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Esta semana, cada tarea con responsable",
+            "icon": "users",
+            "items": [
+              {
+                "t": "Programar la parrilla de diciembre",
+                "s": "Contenido · martes",
+                "who": "CO",
+                "color": "magenta"
+              },
+              {
+                "t": "Enviar la propuesta de valor",
+                "s": "Estrategia · miércoles",
+                "who": "ES",
+                "color": "purple"
+              },
+              {
+                "t": "Presentar rutas de logo",
+                "s": "Diseño · jueves",
+                "who": "DI",
+                "color": "orange"
+              },
+              {
+                "t": "Compartir el acta del taller",
+                "s": "Cuentas · jueves",
+                "who": "CU",
+                "color": "purple"
+              }
+            ]
+          }
+        ]
+      ],
+      "foot": {
+        "label": "Tráfico de la semana",
+        "pct": 65,
+        "note": "Cada tarea con responsable y fecha"
+      },
+      "caption": "Vista ilustrativa. Proyectos, personas y cifras son ejemplos; el tablero real lo diseñamos con el equipo en el diagnóstico."
+    },
+    "benefits": [
+      {
+        "icon": "purple-shape",
+        "h": "Una estructura que aprueban primero",
+        "p": "La diseñamos con el equipo en el diagnóstico y no construimos nada hasta que ustedes la aprueban."
+      },
+      {
+        "icon": "magenta-shape",
+        "h": "Un solo lugar, sin doble trabajo",
+        "p": "Proyectos, tráfico y tareas viven solo en Notion, y el Excel deja de usarse."
+      },
+      {
+        "icon": "orange-cross",
+        "h": "Tráfico general y por equipo",
+        "p": "El lunes ven el tráfico de todos, y cada equipo trabaja sus subtareas sin cambiar lo del otro."
+      },
+      {
+        "icon": "purple-shape",
+        "h": "Saber en qué va cada cosa",
+        "p": "Cada parrilla, propuesta o entrega tiene estado y responsable, sin preguntar ni buscar en el correo."
+      },
+      {
+        "icon": "magenta-shape",
+        "h": "Reuniones que terminan en tareas",
+        "p": "Cada reunión deja su acta y sus tareas en Notion, con el resumen listo para el cliente."
+      },
+      {
+        "icon": "orange-cross",
+        "h": "Un equipo que lo usa solo",
+        "p": "Todo el equipo sabe trabajar en Notion y pueden ajustarlo sin depender de nosotros."
+      }
+    ],
+    "why": "Estos seis resultados son los criterios de aceptación de las cuatro etapas, y los revisamos con ustedes al cierre de cada una."
+  },
+  "proposal": {
+    "title": "Lo que vamos a construir<br><em>y lo que cuesta.</em>",
+    "intro": "Cada etapa tiene su precio y todas suman una tarifa fija. <b>No es un servicio que se entrega: es un acompañamiento desde el diagnóstico hasta que el equipo trabaje en Notion sin nosotros.</b>",
+    "currency": "USD",
+    "phases": [
+      {
+        "id": "diagnostico",
+        "name": "Diagnóstico y diseño con el equipo",
+        "tag": "essential",
+        "price": 500,
+        "weeks": 1,
+        "summary": "Entendemos cómo trabaja cada equipo hoy y diseñamos con ustedes la estructura antes de construir nada.",
+        "deliverables": [
+          {
+            "h": "Sesiones con el equipo",
+            "p": "Conversaciones con dirección y con cada equipo para entender el tráfico, las fases de un proyecto y las reuniones de la semana."
+          },
+          {
+            "h": "Revisión del workspace",
+            "p": "Qué se queda, qué cambia y qué sobra en el Notion que ya tienen."
+          },
+          {
+            "h": "Diseño del sistema",
+            "p": "Un documento con las bases de datos, cómo se conectan, las vistas de cada equipo y las métricas que quieren ver."
+          },
+          {
+            "h": "Notion Champion",
+            "p": "Definimos con ustedes quién nos acompaña en todo el proyecto y aprende a mantener el sistema."
+          }
+        ],
+        "you_do": [
+          "Participar en las sesiones",
+          "Compartir el Excel y el Notion actuales",
+          "Aprobar el diseño"
+        ],
+        "illustration": "map"
+      },
+      {
+        "id": "operacion",
+        "name": "Proyectos, tráfico y tareas",
+        "tag": "essential",
+        "price": 800,
+        "weeks": 2,
+        "summary": "Construimos el centro de la operación: los proyectos con sus fases, las tareas de cada equipo y el tráfico semanal, todo conectado.",
+        "deliverables": [
+          {
+            "h": "Base de proyectos",
+            "p": "Cada proyecto con su cliente, fase, fechas y responsables, y una plantilla que crea sus fases y tareas al abrirlo."
+          },
+          {
+            "h": "Tareas y subtareas",
+            "p": "Las tareas de cada fase con sus subtareas de la semana, cada una con responsable y fecha."
+          },
+          {
+            "h": "Tráfico semanal",
+            "p": "La vista general del lunes y una vista interna por equipo, conectadas a las mismas tareas."
+          },
+          {
+            "h": "Tablero de dirección",
+            "p": "Avance de cada proyecto, carga por persona y métricas como duración y rondas de feedback."
+          },
+          {
+            "h": "Cronograma para clientes",
+            "p": "Una vista del cronograma de cada proyecto lista para mostrar al cliente, sin armar un Excel aparte."
+          }
+        ],
+        "you_do": [
+          "Probar el sistema con un proyecto real",
+          "Dar feedback en la demo de mitad de etapa",
+          "Hacer el tráfico del lunes en Notion"
+        ],
+        "illustration": "build"
+      },
+      {
+        "id": "reuniones",
+        "name": "Reuniones, entregas y conocimiento",
+        "tag": "recommended",
+        "price": 400,
+        "weeks": 1,
+        "summary": "Llevamos a Notion lo que hoy pasa por fuera: las reuniones, el estado de cada entrega y el conocimiento de la consultora.",
+        "deliverables": [
+          {
+            "h": "Reuniones y actas",
+            "p": "Una base de reuniones con plantilla de acta, ligada a cada proyecto, de donde salen las tareas y el resumen para el cliente."
+          },
+          {
+            "h": "Seguimiento de entregas",
+            "p": "Estado y responsable de parrillas, propuestas y envíos al cliente: por hacer, programado, enviado, aprobado."
+          },
+          {
+            "h": "Centro de conocimiento",
+            "p": "Un lugar para procesos, plantillas y el onboarding de quien llega nuevo, con los primeros procesos escritos con ustedes."
+          }
+        ],
+        "you_do": [
+          "Escribir con nosotros los primeros procesos",
+          "Elegir qué entregas seguir",
+          "Usar las actas en las reuniones de la semana"
+        ],
+        "illustration": "build"
+      },
+      {
+        "id": "adopcion",
+        "name": "Entrenamiento y acompañamiento",
+        "tag": "essential",
+        "price": 300,
+        "weeks": 1,
+        "summary": "Entrenamos a todo el equipo y nos quedamos cerca mientras Notion se vuelve su forma de trabajar.",
+        "deliverables": [
+          {
+            "h": "Entrenamiento de dirección",
+            "p": "Cómo leer el tablero, las métricas y las alertas para tomar decisiones. Queda grabado."
+          },
+          {
+            "h": "Entrenamiento de operación",
+            "p": "Cómo trabaja cada persona su día a día en Notion. Queda grabado para quien llegue nuevo."
+          },
+          {
+            "h": "Notion y Claude",
+            "p": "Les mostramos cómo conectar Claude a Notion para que trabaje con la información del equipo."
+          },
+          {
+            "h": "Guía de uso",
+            "p": "Cómo usa el equipo el sistema, escrita dentro de Notion."
+          },
+          {
+            "h": "Acompañamiento en el arranque",
+            "p": "Revisamos con ustedes los primeros tráficos reales en Notion y ajustamos lo que haga falta."
+          }
+        ],
+        "you_do": [
+          "Asistir a los entrenamientos",
+          "Hacer los primeros tráficos en Notion",
+          "Revisar la guía con nosotros"
+        ],
+        "illustration": "scale"
+      }
+    ],
+    "included": [
+      "Una sesión de trabajo con ustedes cada semana",
+      "Un canal compartido para dudas durante el proyecto",
+      "Revisión con ustedes al cierre de cada etapa",
+      "Tres meses de Notion Business sin costo, en un workspace nuevo, si quieren probar la IA de Notion"
+    ],
+    "excluded": [
+      "Licencias de Notion",
+      "Migrar el histórico de proyectos y los archivos de Drive o Dropbox",
+      "Módulo de ventas y procesos administrativos (quedan para una siguiente etapa)",
+      "Agentes de IA personalizados e integraciones con otras herramientas (se definen en una siguiente etapa, sujetas a viabilidad técnica)",
+      "Escribir todos los procesos de la consultora (los primeros los escribimos juntos; el resto, el equipo con la plantilla)",
+      "Soporte continuo después del periodo de garantía"
+    ],
+    "guarantee": "Dos semanas de soporte después de la última entrega para corregir cualquier detalle dentro del alcance entregado, sin costo adicional."
+  },
+  "payment": {
+    "deposit_pct": 50,
+    "schedule": "50 % al aceptar (USD 1,000), 50 % contra entrega (USD 1,000). Por transferencia bancaria, o con tarjeta a través de Stripe con un cargo del 4 %."
+  },
+  "next_steps": [
+    {
+      "when": "Hoy",
+      "h": "Acepta y envía el anticipo",
+      "p": "Aquí mismo, abajo."
+    },
+    {
+      "when": "Cuando lo recibamos",
+      "h": "Agendamos el inicio",
+      "p": "Te enviamos el enlace para agendar el kickoff y las sesiones del diagnóstico con el equipo."
+    },
+    {
+      "when": "Semana del 7 de diciembre",
+      "h": "Empieza el diagnóstico",
+      "p": "Diagnóstico y construcción en diciembre, entrenamiento y acompañamiento en enero."
+    }
+  ],
+  "closing": "Listos para construir<br><em>tu momento Eureka.</em>",
+  "closing_illustration": "team-work"
+}
