@@ -65,13 +65,13 @@
       },
       {
         "k": "Visibilidad",
-        "h": "Nadie sabe en qué va cada cosa",
+        "h": "No hay visibilidad de cada proceso",
         "it": "\"Que yo pueda ver: esto ya quedó programado, esto no quedó programado, esto ya se mandó.\"",
         "p": "El tráfico general no muestra las subtareas de cada equipo durante la semana, y el estado de parrillas, propuestas y correos vive en la cabeza de cada uno o en un buzón."
       },
       {
         "k": "Adopción",
-        "h": "Nadie sabe cómo usarlo bien",
+        "h": "No han tenido entrenamiento para una buena adopción",
         "it": "\"Estamos como un cliente con un trauma.\"",
         "p": "Probaron Asana y otras herramientas y siempre volvieron al Excel, y la última vez recibieron una plataforma armada que nadie supo usar. Falta construirlo con el equipo, no para el equipo."
       }
