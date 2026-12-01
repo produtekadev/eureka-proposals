@@ -85,6 +85,7 @@ ul{margin:0;padding:0;list-style:none}
 .cv-badge{position:absolute;top:56px;right:0;width:96px}
 @media (max-width:620px){.cv-badge{width:58px;top:50px}}
 .cv-pad{padding-right:120px}
+.cv-logo{display:block;height:26px;width:auto;max-width:220px;object-fit:contain;margin-bottom:22px}
 @media (max-width:620px){.cv-pad{padding-right:72px}}
 .pp{display:flex;align-items:center;gap:18px;margin-top:28px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .pp .ncp{width:42px}
@@ -101,6 +102,8 @@ ul{margin:0;padding:0;list-style:none}
 .wrap{max-width:880px;margin:0 auto;padding:0 24px}
 @media (max-width:620px){.wrap{padding:0 16px}}
 .page{display:none;padding:56px 0 24px}
+/* Anchor jumps (#cover, #proposal...) land at the very top instead of under the sticky menu */
+.page{scroll-margin-top:100vh}
 .page.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.page.on{animation:none}html{scroll-behavior:auto}}
@@ -139,6 +142,15 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
 .glance>div{border-top:1px solid var(--ink);padding-top:14px}
 .glance .n{font-style:italic;font-weight:500;color:var(--purple);font-size:.95rem}
 .glance h3{margin-top:4px}
+.cv-key{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.cv-key>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.cv-key .k{font-style:italic;font-weight:500;color:var(--purple);font-size:.95rem}
+.cv-key h3{margin-top:6px;font-size:1.3rem;line-height:1.25}
+.cv-key h3 em{font-style:italic;font-weight:600;color:var(--purple)}
+.cv-key p{margin-top:6px;color:var(--muted);font-size:.95rem}
+.cv-foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;line-height:1.6;color:var(--muted)}
+.cv-foot b{color:var(--ink);font-weight:600}
+@media (max-width:620px){.cv-key{grid-template-columns:1fr}}
 .glance p{color:var(--muted);font-size:.95rem;margin-top:6px}
 @media (max-width:760px){.glance{grid-template-columns:1fr;gap:18px}}
 
@@ -487,6 +499,13 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
 .fx-c li{padding:9px 0;border-top:1px solid var(--line);font-size:.98rem}
 .fx-c.on li{border-top-color:rgba(255,255,255,.25)}
 @media (max-width:760px){.fx{grid-template-columns:1fr}}
+.bn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.bn-c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.bn-i{display:block;width:24px;height:24px;object-fit:contain}
+.bn-c h3{margin:14px 0 0;font-size:1.02rem;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.bn-c p{margin-top:6px;font-size:.92rem;line-height:1.45;color:var(--muted)}
+@media (max-width:900px){.bn{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.bn{grid-template-columns:1fr}}
 
 /* Phases and totals */
 .sps{display:grid;gap:12px;margin-top:18px}
@@ -508,7 +527,7 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
 .sp-dl{display:grid;grid-template-columns:1fr;gap:8px;max-width:680px}
 .sp-dl li{font-size:.9rem;padding-left:16px;position:relative}
 .sp-dl li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--purple)}
-.sp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:14px;background:var(--purple);color:#fff;border-radius:12px;padding:26px 28px}
+.sp-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:14px;background:var(--purple);color:#fff;border-radius:12px;padding:26px 28px}
 .sp-sum .k{font-size:.85rem;opacity:.85}
 .sp-sum>div{border-top:1px solid rgba(255,255,255,.45);padding-top:12px}
 .sp-sum .v{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -625,6 +644,117 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
 .sp-co-note{margin-top:12px;font-size:.78rem;color:var(--muted);font-style:italic}
 @media (max-width:760px){.sp-co ul{grid-template-columns:1fr}.sp-co{padding:16px}}
 
+/* Illustrations (template/assets/illustrations/*.webp) */
+.sp-v2 .sp-ill{margin:0;display:flex;align-items:center;justify-content:center;padding:24px;min-height:170px}
+.sp-ill img{display:block;width:auto;height:auto;max-width:min(100%,185px);max-height:130px}
+.sp-v2.has-vis:has(.sp-ill){grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);align-items:center}
+.sp-v2.has-vis:has(.sp-ill) .sp-gets{grid-template-columns:1fr 1fr}
+.fx-ill{margin:28px 0 0}
+.fx-ill img{display:block;width:100%;height:auto}
+.st-close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center}
+.st-close img{display:block;width:100%;height:auto}
+@media (max-width:760px){.sp-v2.has-vis:has(.sp-ill){grid-template-columns:1fr;gap:12px}.sp-v2.has-vis:has(.sp-ill) .sp-gets{grid-template-columns:1fr}.sp-ill img{max-width:160px;max-height:115px}.sp-v2 .sp-ill{min-height:0;padding:16px}.st-close{grid-template-columns:1fr}.st-close img{max-width:260px}}
+
+/* Goal mockups: simple Notion-like windows (illustrative) */
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.mk-w{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(20,20,20,.05)}
+.mk-top{display:flex;align-items:center;gap:5px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.72rem;color:var(--muted)}
+.mk-top i{width:7px;height:7px;border-radius:50%;background:#E3E1DC}
+.mk-top span{margin-left:6px;font-weight:600}
+.mk-b{padding:14px 16px 16px;font-size:.86rem;line-height:1.45}
+.mk-q{display:flex;gap:8px;align-items:flex-start;background:#F6EEFB;border-radius:8px;padding:9px 11px;font-weight:600}
+.mk-ai{color:var(--purple)}
+.mk-a{margin-top:10px;color:var(--ink)}
+.mk-src{margin-top:8px;font-size:.74rem;color:var(--muted)}
+.mk-t{font-weight:700;margin-bottom:8px}
+.mk-l{margin:0;padding:0;list-style:none}
+.mk-l li{padding:6px 0 6px 22px;border-top:1px solid var(--line);position:relative}
+.mk-l li:before{content:"";position:absolute;left:2px;top:10px;width:11px;height:11px;border:1.5px solid var(--purple);border-radius:3px}
+.mk-r{display:grid;grid-template-columns:84px 1fr 34px;gap:8px;align-items:center;padding:5px 0}
+.mk-bar{height:7px;border-radius:4px;background:#EFEDE8;overflow:hidden}
+.mk-bar i{display:block;height:100%;background:var(--purple);border-radius:4px}
+.mk-r b{font-size:.78rem;text-align:right}
+.mk-cap{margin-top:8px;font-size:.72rem;font-style:italic;color:var(--muted);text-align:right}
+@media (max-width:900px){.mk{grid-template-columns:1fr}}
+
+/* Goal mockup: one Notion AI chat window */
+.mk.one{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
+.mk.one+.mk-cap{max-width:600px;margin-left:auto;margin-right:auto}
+.mk.one .mk-b{padding:18px 20px 16px}
+.mk.one .mk-w{border-color:#DEDAD3;box-shadow:0 24px 60px rgba(20,20,20,.18),0 6px 16px rgba(20,20,20,.08)}
+.mk-chat{display:flex;flex-direction:column;gap:14px}
+.mk-msg{font-size:.92rem;line-height:1.45}
+.mk-msg.me{align-self:flex-end;max-width:85%;background:#F1F0EC;border-radius:14px 14px 4px 14px;padding:10px 14px;font-weight:500}
+.mk-msg.ai{display:flex;gap:10px;align-items:flex-start;max-width:92%}
+.mk-face{width:32px;height:32px;flex:none;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.mk-ico{display:inline-flex;width:16px;height:16px;flex:none;color:var(--ink)}
+.mk-ico svg{width:100%;height:100%}
+.mk-srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mk-chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;background:#F7F6F4;border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+.mk-home{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.mk-home-h{font-weight:700;font-size:1rem;margin-bottom:6px}
+.mk-row{display:flex;align-items:center;gap:12px;padding:8px 2px;font-size:.92rem}
+.mk-row .mk-ico{width:18px;height:18px;color:#37352F}
+.mk-in{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.mk-ph{color:#A5A29B;font-size:.92rem}
+.mk-ibar{display:flex;align-items:center;gap:8px;margin-top:14px}
+.mk-plus{font-size:1.1rem;color:var(--muted);width:18px}
+.mk-rl{font-size:.74rem;color:var(--muted)}
+.mk-rds{display:flex;gap:6px}
+.mk-rd{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:#fff}
+.mk-send{margin-left:auto;width:26px;height:26px;border-radius:50%;background:#EFEDE8;color:#A5A29B;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.mk-link{background:#fff;color:var(--ink);text-decoration:underline;text-decoration-color:#CFCBC3;text-underline-offset:3px}
+.mk-arr{display:inline-block;font-size:.7rem;color:var(--muted);text-decoration:none}
+.mk-srcs-k{width:100%;font-size:.72rem;color:var(--muted);margin-bottom:-2px}
+
+/* Goal dashboard, Notion style (same look as the Trolley cockpit) */
+.cp{--nk:#37352F;--nm:#787774;--nl:#EDECE9;background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:28px;overflow:hidden;width:min(1100px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);box-shadow:0 12px 40px rgba(17,17,17,.06);color:var(--nk)}
+@media (max-width:620px){.cp{width:calc(100vw - 32px)}}
+.cp-win{display:flex;align-items:center;gap:14px;background:#F7F6F3;border-bottom:1px solid var(--nl);padding:0 16px;height:40px}
+.cp-dots{display:flex;gap:7px}.cp-dots i{width:11px;height:11px;border-radius:50%;background:#DDDBD6}
+.cp-tab{align-self:flex-end;background:#fff;border:1px solid var(--nl);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 18px;font-size:.8rem;margin-bottom:-1px}
+.cp-crumb{display:flex;align-items:center;gap:8px;padding:12px 28px 0;font-size:.82rem;color:var(--nm)}
+.cp-crumb b{font-weight:500;color:var(--nk)}
+.cp-crumb .r{margin-left:auto;letter-spacing:2px;font-weight:700}
+.cp-main{padding:26px 48px 34px}
+@media (max-width:760px){.cp-main{padding:20px 18px 26px}.cp-crumb{padding:12px 18px 0}}
+.cp-h{font-size:2.3rem;font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.1}
+.cp-views{display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+.cp-views span{display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:.88rem;color:var(--nm);font-weight:500}
+.cp-views span.on{background:#F1F0EE;color:var(--nk);font-weight:600}
+.cp-views svg{width:15px;height:15px}
+.cp-g{display:grid;gap:22px;margin-top:22px}
+.cp-g.r1{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}
+.cp-g.r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:900px){.cp-g.r1,.cp-g.r2{grid-template-columns:minmax(0,1fr)}}
+.cp-w>h5{margin:0 0 9px 4px;font-size:.86rem;font-weight:500;color:var(--nm);display:flex;align-items:center;gap:7px}
+.cp-w>h5 svg{width:15px;height:15px;color:var(--nk)}
+.cp-c{border:1px solid var(--nl);border-radius:12px;padding:16px 16px 12px;height:calc(100% - 30px);min-height:206px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.cp-c svg.ch{width:100%;height:auto;display:block;overflow:visible}
+.cp .ax{font-size:10px;fill:#9B9A97;font-family:inherit}
+.cp .gl{stroke:#EDECE9;stroke-dasharray:3 3}
+.cp-lg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.78rem;color:var(--nm);margin-top:8px}
+.cp-lg span{display:flex;align-items:center;gap:6px}
+.cp-lg i{width:9px;height:9px;border-radius:2px}
+.cp .dn-t{font-size:26px;font-weight:800;fill:var(--nk);letter-spacing:-1px;font-family:inherit}
+.cp .dn-s{font-size:10px;fill:var(--nm);font-family:inherit}
+.cp .ap{list-style:none;margin:0;padding:0}
+.cp .ap li{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:.88rem}
+.cp .ap li+li{border-top:1px solid #F4F3F1}
+.cp .ap .ic{width:22px;height:22px;flex:none;color:var(--nm)}
+.cp .ap .av{width:24px;height:24px;flex:none;border-radius:50%;color:#fff;font-size:.66rem;font-weight:700;display:grid;place-items:center;text-transform:uppercase}
+.cp .ap .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.cp .ap .t small{display:block;font-size:.72rem;color:var(--nm);font-weight:400}
+.cp .pill{display:flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px 2px 7px;font-size:.74rem;white-space:nowrap;font-weight:500}
+.cp .pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.cp .p-rev{background:#FDEBEC;color:#C4314B}.cp .p-pen{background:#FBF1DE;color:#B07A12}.cp .p-ok{background:#E8F4EE;color:#1C7C54}.cp .p-plan{background:#F3E8FB;color:#750FB4}
+.cp-foot{display:flex;align-items:center;gap:12px;padding:12px 28px;border-top:1px solid var(--nl);font-size:.82rem;color:var(--nm);background:#FBFBFA;flex-wrap:wrap}
+.cp-foot b{color:var(--nk)}
+.cp-bar{flex:1;max-width:240px;min-width:120px;height:6px;border-radius:999px;background:var(--nl);overflow:hidden}
+.cp-bar i{display:block;height:100%;background:var(--purple);border-radius:999px}
+.cp-fn{margin-left:auto}
+@media (max-width:620px){.cp-foot{padding:12px 18px}.cp-fn{margin-left:0;width:100%}}
+
 /* Accept proposal: CTA, acceptance form, payment details, kickoff */
 .acc{margin-top:72px;scroll-margin-top:110px}
 .acc-card{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -683,11 +813,15 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
 .acc-note{font-size:.85rem;color:var(--muted);margin-top:10px}
 .acc-step p{color:var(--muted);font-size:.93rem;margin-top:10px}
 .acc-step .acc-btn{margin-top:14px}
-.acc-reset{margin-top:14px;font-size:.8rem;color:var(--muted);text-decoration:underline}
+.acc-reset{display:block;margin:18px 0 0 auto;padding:2px 4px;font-size:.7rem;color:var(--muted);opacity:.55;background:none;border:0;cursor:pointer}
+.acc-reset:hover,.acc-reset:focus-visible{opacity:1;text-decoration:underline}
 @media (max-width:760px){.acc-sum{grid-template-columns:1fr}.acc-grid{grid-template-columns:1fr}.acc-pay{grid-template-columns:1fr;gap:14px}.acc-bank dt{width:96px}.acc-sum,.acc-form{padding-left:18px;padding-right:18px}.acc-step{padding:18px}}
 .acc-stripe{border:1px solid var(--line);border-radius:10px;padding:14px}
 .acc-stripe .amt2{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
 .acc-stripe p{font-size:.85rem;color:var(--muted);margin:4px 0 12px}
+
+/* Accepted in Notion: confirmation only, no way to reset or accept again */
+.acc.locked .acc-reset{display:none}
 
 </style>
 </head>
@@ -731,6 +865,7 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
 <section class="page" id="cover" data-n="00" data-name="Cover">
   <span class="ncp cv-badge" role="img" aria-label="Notion Consulting Partner"></span>
   <div class="cv-pad">
+  
   <span class="tag">Workspace audit proposal</span>
   <h1>A workspace that stays<br><em>secure and clear</em> <span class="hl">as you grow.</span></h1>
   </div>
@@ -752,6 +887,7 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
   <div class="sec">
     <div class="label">The challenge</div>
     <h2>Three things to sort out <em>before the team grows.</em></h2>
+    
     <div class="cards"><article class="fc"><div class="fc-h"><span class="num c-p">01</span><div><div class="k">Access</div><h3>One teamspace for everything</h3></div></div><div class="fc-b"><p class="it">"I haven't properly used team spaces."</p><p>Access is decided page by page. That gets harder to keep secure with every new person, especially around sensitive data.</p></div></article><article class="fc"><div class="fc-h"><span class="num c-m">02</span><div><div class="k">Navigation</div><h3>Long dashboards that load slowly</h3></div></div><div class="fc-b"><p class="it">"It's a big long list."</p><p>Graphs, projects and several views on one page take time to load and are hard for a new team member to read.</p></div></article><article class="fc"><div class="fc-h"><span class="num c-o">03</span><div><div class="k">AI and tools</div><h3>Updates that are hard to find</h3></div></div><div class="fc-b"><p class="it">"Is there anything on the Business plan that we should be using that we're not?"</p><p>Claude's project updates land as comments, which get harder to find as they pile up. Meeting notes live in Gemini, outside the workspace.</p></div></article></div>
   </div>
   <div class="pull"><p>“We've got everything we need. We just need to make it much more efficiently structured.”</p><div class="who">Marcus Wright, Head of Projects</div></div>
@@ -767,7 +903,7 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
     <div class="sps"><article class="sp" data-id="audit" data-price="1500" data-weeks="2" data-name="Workspace audit and report">
       <div class="sp-h">
         <div class="sp-n">01</div>
-        <div class="sp-t"><span class="sp-tag t-essential">Essential</span><h3>Workspace audit and report</h3><p>We meet with you and the team, review the workspace from the inside and deliver a written report.</p></div>
+        <div class="sp-t"><h3>Workspace audit and report</h3><p>We meet with you and the team, review the workspace from the inside and deliver a written report.</p></div>
         <div class="sp-p"><div class="sp-amt">USD 1,500</div><div class="sp-wk">2 weeks from workspace access</div><span class="sp-lock">✓ Included</span></div>
       </div>
       <div class="sp-body"><ul class="sp-dl"><li>Two sessions with Marcus and the team to understand how the workspace is used</li><li>Review of structure, databases, teamspaces, permissions and dashboard navigation</li><li>Assessment of your Claude, Google Drive and meeting-note workflows</li><li>Audit report with quick wins and prioritised recommendations, marking what the team can do itself, where AI can help and where our support would be useful</li></ul></div>
@@ -775,7 +911,6 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
     <div class="sp-sum" data-cur="USD" data-pct="50" data-wk="weeks">
       <div><div class="k">Total</div><div class="v" data-sp-total></div></div>
       <div><div class="k">Duration</div><div class="v" data-sp-weeks></div></div>
-      <div><div class="k">Deposit when you accept</div><div class="v" data-sp-dep></div></div>
       <p>50% when you accept (USD 750), 50% when we deliver the report (USD 750). By bank transfer, or by card through Stripe with a 4% card fee.</p>
     </div>
   </div>
@@ -820,7 +955,7 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
         <div class="acc-f"><label for="acc-email">Email</label><input id="acc-email" name="email" type="email" autocomplete="email" required></div>
       </div>
       <label class="acc-ck"><input type="checkbox" name="terms" required><span>I accept this proposal and the <a href="#acc-terms" data-acc-terms>terms and conditions</a>.</span></label>
-      <details class="acc-terms" id="acc-terms"><summary>Read the terms</summary><ul><li><b>Scope.</b> We deliver what this proposal describes. Anything new is quoted separately before we start it.</li><li><b>Start.</b> Work starts once we receive the deposit. We then email you the next steps and the link to book the kickoff.</li><li><b>Confidentiality.</b> Everything we see in your workspace and tools stays confidential. We can sign your NDA.</li><li><b>Ownership.</b> Everything we build lives in your Notion workspace and belongs to you.</li><li><b>Notion licenses.</b> Paid directly to Notion. Not included in our price.</li><li><b>Payment.</b> 50% when you accept (USD 750), 50% when we deliver the report (USD 750). By bank transfer, or by card through Stripe with a 4% card fee.</li></ul></details>
+      <details class="acc-terms" id="acc-terms"><summary>Read the terms</summary><ul><li><b>Scope.</b> We deliver what this proposal describes. Anything new is quoted separately before we start it.</li><li><b>Start.</b> Work starts once we receive the deposit. We then email you the next steps and the link to book the kickoff.</li><li><b>Acceptance.</b> Deliverables count as accepted if we receive no written objections within 5 business days of delivery.</li><li><b>Confidentiality.</b> Everything we see in your workspace and tools stays confidential. We can sign your NDA.</li><li><b>Ownership.</b> Everything we build lives in your Notion workspace and belongs to you.</li><li><b>Notion licenses.</b> Paid directly to Notion. Not included in our price.</li><li><b>Payment.</b> 50% when you accept (USD 750), 50% when we deliver the report (USD 750). By bank transfer, or by card through Stripe with a 4% card fee.</li></ul></details>
       <div class="acc-row"><button type="button" class="acc-btn" data-acc-submit>Accept and see payment details</button><span class="acc-err" role="alert"></span></div>
     </form>
   </div>
@@ -841,7 +976,7 @@ h3{font-weight:700;letter-spacing:-.015em;font-size:1.15rem;margin:0;line-height
         <p>As soon as we receive your payment, we email you the next steps, including the link to book your kickoff.</p>
       </div>
     </div>
-    <button type="button" class="acc-reset" data-acc-reset>Reset (test only)</button>
+    <button type="button" class="acc-reset" data-acc-reset>Reset</button>
   </div>
 </div>
 
@@ -945,7 +1080,7 @@ window.EUREKA_UI = {"total": "Total", "accepted_by": "Accepted by", "on": "on", 
   var s=state();
   sum.querySelector('[data-sp-total]').textContent=money(s.total);
   sum.querySelector('[data-sp-weeks]').textContent=s.weeks?s.weeks+' '+(s.weeks===1?(U.week||'week'):(U.weeks||'weeks')):'–';
-  sum.querySelector('[data-sp-dep]').textContent=money(s.deposit);
+  var dep=sum.querySelector('[data-sp-dep]'); if(dep) dep.textContent=money(s.deposit);
   window.EUREKA_SCOPE=state;
 })();
 
@@ -953,9 +1088,12 @@ window.EUREKA_UI = {"total": "Total", "accepted_by": "Accepted by", "on": "on", 
 <script>
 /* Accept proposal.
    - Reads the scope and totals from the proposal (window.EUREKA_SCOPE) when present.
-   - Saves the acceptance in the browser, so a returning client sees the payment step.
+   - On load, asks data-api (GET /api/accept?proposal=) whether the proposal is already accepted in Notion.
+     If it is, anyone opening the link sees the confirmation (who and when, from Notion) and the payment
+     details, never the form, and the Reset button is hidden. Notion is the source of truth.
    - Posts the acceptance to data-api (default /api/accept), which emails the client and the team.
-     If the endpoint isn't there (local file, preview), the page still works. */
+     A 409 means someone accepted it first: the page shows that acceptance instead.
+   - Saves the acceptance in the browser as a fallback for when the endpoint isn't there (local file, preview). */
 (function(){
   var el=document.getElementById('accept'); if(!el) return;
   var U=window.EUREKA_UI||{}, lang=el.dataset.lang||'en';
@@ -981,10 +1119,11 @@ window.EUREKA_UI = {"total": "Total", "accepted_by": "Accepted by", "on": "on", 
   }
   function done(a){
     var d=new Date(a.at);
+    if(a.locked) el.classList.add('locked');
     el.querySelector('.acc-ok span').textContent=t('accepted_by','Accepted by')+' '+a.name+' '+t('on','on')+' '+d.toLocaleDateString(lang==='es'?'es-CO':'en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
     paint(scope()||a.scope);
     var m=el.querySelector('.acc-mail');
-    if(m){m.hidden=!a.emailed; m.textContent=t('emailed','We also sent these details to')+' '+a.email+'.'}
+    if(m){m.hidden=!(a.emailed&&a.email); if(a.email) m.textContent=t('emailed','We also sent these details to')+' '+a.email+'.'}
     el.classList.remove('open'); el.classList.add('done');
   }
   paint(scope());
@@ -1010,8 +1149,11 @@ window.EUREKA_UI = {"total": "Total", "accepted_by": "Accepted by", "on": "on", 
     var body={proposal:el.dataset.key,name:a.name,email:a.email,at:a.at};
     try{
       fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-        .then(function(r){return r.ok?r.json():null})
-        .then(function(j){if(j&&j.emailed){a.emailed=true;save(a);done(a)}})
+        .then(function(r){return r.status===409?r.json().then(function(j){j.already=true;return j}):(r.ok?r.json():null)})
+        .then(function(j){
+          if(j&&j.already){clear();done(fromServer(j));return}
+          if(j&&j.emailed){a.emailed=true;save(a);done(a)}
+        })
         .catch(function(){});
     }catch(e){}
   }
@@ -1030,7 +1172,22 @@ window.EUREKA_UI = {"total": "Total", "accepted_by": "Accepted by", "on": "on", 
     clear();el.classList.remove('done');form.reset();
     paint(scope());
   });
+  function fromServer(j){return {name:j.accepted_by||t('client','the client'),at:j.accepted_on||new Date().toISOString(),locked:true,emailed:false}}
+  // Notion decides. Local storage only fills in when there is no server answer (local file, preview, Notion not set up).
   var a=load(); if(a) done(a);
+  var api=el.dataset.api;
+  if(api&&location.protocol!=='file:'){
+    try{
+      fetch(api+(api.indexOf('?')<0?'?':'&')+'proposal='+encodeURIComponent(el.dataset.key),{cache:'no-store'})
+        .then(function(r){return r.ok?r.json():null})
+        .then(function(j){
+          if(!j||j.source!=='notion') return;
+          if(j.accepted){done(fromServer(j))}
+          else if(a){clear();el.classList.remove('done');form.reset();paint(scope())}
+        })
+        .catch(function(){});
+    }catch(e){}
+  }
 })();
 
 </script>
