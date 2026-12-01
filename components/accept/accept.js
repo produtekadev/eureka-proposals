@@ -1,8 +1,11 @@
 /* Accept proposal.
    - Reads the scope and totals from the proposal (window.EUREKA_SCOPE) when present.
-   - Saves the acceptance in the browser, so a returning client sees the payment step.
+   - On load, asks data-api (GET /api/accept?proposal=) whether the proposal is already accepted in Notion.
+     If it is, anyone opening the link sees the confirmation (who and when, from Notion) and the payment
+     details, never the form, and the Reset button is hidden. Notion is the source of truth.
    - Posts the acceptance to data-api (default /api/accept), which emails the client and the team.
-     If the endpoint isn't there (local file, preview), the page still works. */
+     A 409 means someone accepted it first: the page shows that acceptance instead.
+   - Saves the acceptance in the browser as a fallback for when the endpoint isn't there (local file, preview). */
 (function(){
   var el=document.getElementById('accept'); if(!el) return;
   var U=window.EUREKA_UI||{}, lang=el.dataset.lang||'en';
@@ -28,10 +31,11 @@
   }
   function done(a){
     var d=new Date(a.at);
+    if(a.locked) el.classList.add('locked');
     el.querySelector('.acc-ok span').textContent=t('accepted_by','Accepted by')+' '+a.name+' '+t('on','on')+' '+d.toLocaleDateString(lang==='es'?'es-CO':'en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
     paint(scope()||a.scope);
     var m=el.querySelector('.acc-mail');
-    if(m){m.hidden=!a.emailed; m.textContent=t('emailed','We also sent these details to')+' '+a.email+'.'}
+    if(m){m.hidden=!(a.emailed&&a.email); if(a.email) m.textContent=t('emailed','We also sent these details to')+' '+a.email+'.'}
     el.classList.remove('open'); el.classList.add('done');
   }
   paint(scope());
@@ -57,8 +61,11 @@
     var body={proposal:el.dataset.key,name:a.name,email:a.email,at:a.at};
     try{
       fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-        .then(function(r){return r.ok?r.json():null})
-        .then(function(j){if(j&&j.emailed){a.emailed=true;save(a);done(a)}})
+        .then(function(r){return r.status===409?r.json().then(function(j){j.already=true;return j}):(r.ok?r.json():null)})
+        .then(function(j){
+          if(j&&j.already){clear();done(fromServer(j));return}
+          if(j&&j.emailed){a.emailed=true;save(a);done(a)}
+        })
         .catch(function(){});
     }catch(e){}
   }
@@ -77,5 +84,20 @@
     clear();el.classList.remove('done');form.reset();
     paint(scope());
   });
+  function fromServer(j){return {name:j.accepted_by||t('client','the client'),at:j.accepted_on||new Date().toISOString(),locked:true,emailed:false}}
+  // Notion decides. Local storage only fills in when there is no server answer (local file, preview, Notion not set up).
   var a=load(); if(a) done(a);
+  var api=el.dataset.api;
+  if(api&&location.protocol!=='file:'){
+    try{
+      fetch(api+(api.indexOf('?')<0?'?':'&')+'proposal='+encodeURIComponent(el.dataset.key),{cache:'no-store'})
+        .then(function(r){return r.ok?r.json():null})
+        .then(function(j){
+          if(!j||j.source!=='notion') return;
+          if(j.accepted){done(fromServer(j))}
+          else if(a){clear();el.classList.remove('done');form.reset();paint(scope())}
+        })
+        .catch(function(){});
+    }catch(e){}
+  }
 })();

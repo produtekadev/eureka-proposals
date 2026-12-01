@@ -12,6 +12,11 @@
 //   NOTION_TOKEN       Notion internal integration secret, connected to the Proposals [d] database.
 //                      When set and the proposal has notion_page_id, the row's Status changes to
 //                      Accepted, with "Accepted on" and "Accepted by" filled in.
+//
+// GET /api/accept?proposal=<slug>
+// Returns whether the proposal is already accepted, read from its Notion row (Status, Accepted on,
+// Accepted by). The page calls it on load: once accepted, everyone who opens the link sees the
+// confirmation and the payment details instead of the form, and a second POST can't overwrite it.
 const fs = require('fs');
 const path = require('path');
 
@@ -74,11 +79,26 @@ ${card}
 // is left alone, so a stray or repeated POST can't overwrite a decision made in Notion.
 const OPEN_STATUSES = ['Sent', 'Follow Up Sent', 'Follow Up Required'];
 
+const notionHeaders = () => ({ Authorization: `Bearer ${process.env.NOTION_TOKEN}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' });
+
+// Reads the proposal's Notion row. Returns null when Notion isn't set up for this proposal or can't be reached.
+async function readNotion(P) {
+  if (!process.env.NOTION_TOKEN || !P.notion_page_id) return null;
+  const g = await fetch(`https://api.notion.com/v1/pages/${P.notion_page_id}`, { headers: notionHeaders() }).catch(() => null);
+  if (!g || !g.ok) return null;
+  const pr = (await g.json()).properties || {};
+  const status = pr.Status && pr.Status.status && pr.Status.status.name;
+  const on = pr['Accepted on'] && pr['Accepted on'].date && pr['Accepted on'].date.start;
+  const by = ((pr['Accepted by'] && pr['Accepted by'].rich_text) || []).map((t) => t.plain_text).join('');
+  // "Accepted by" is stored as "Name (email)"; only the name goes back to the page.
+  return { status, accepted: status === 'Accepted', accepted_on: on || null, accepted_by: by.replace(/\s*\([^)]*@[^)]*\)\s*$/, '').trim() || null };
+}
+
 async function syncNotion(P, name, email, at) {
   const token = process.env.NOTION_TOKEN;
   if (!token || !P.notion_page_id) return 'skipped';
   const url = `https://api.notion.com/v1/pages/${P.notion_page_id}`;
-  const headers = { Authorization: `Bearer ${token}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' };
+  const headers = notionHeaders();
   const g = await fetch(url, { headers }).catch(() => null);
   if (!g || !g.ok) return 'error';
   const page = await g.json();
@@ -99,10 +119,24 @@ async function syncNotion(P, name, email, at) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {
+    const P = loadProposal(String((req.query && req.query.proposal) || ''));
+    if (!P) return res.status(404).json({ error: 'Unknown proposal' });
+    const n = await readNotion(P);
+    if (!n) return res.status(200).json({ source: 'none', accepted: false });
+    return res.status(200).json({ source: 'notion', accepted: n.accepted, accepted_on: n.accepted ? n.accepted_on : null, accepted_by: n.accepted ? n.accepted_by : null });
+  }
+  if (req.method !== 'POST') return res.status(405).json({ error: 'GET or POST only' });
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const P = loadProposal(String(b.proposal || ''));
   if (!P) return res.status(404).json({ error: 'Unknown proposal' });
+
+  // Already accepted in Notion: nothing is overwritten, no email or Slack message goes out again.
+  const before = await readNotion(P);
+  if (before && before.accepted) {
+    return res.status(409).json({ already: true, accepted_on: before.accepted_on, accepted_by: before.accepted_by });
+  }
   const name = String(b.name || '').trim().slice(0, 120);
   const email = String(b.email || '').trim().slice(0, 200);
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Invalid fields' });
