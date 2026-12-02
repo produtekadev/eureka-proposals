@@ -113,7 +113,7 @@ In Proposals (data source `65eab1f5-f843-4819-a6b8-7bbfbb5a7d4d`), create or upd
 
 Publishing is not sending: set `Status` = `Sent` only when the team sends the link (ask). Accepting on the page (`api/accept.js`) only updates rows in `Sent` or a Follow Up status.
 
-Once accepted, Notion is the source of truth: on load the page asks `GET /api/accept?proposal=<slug>`, and if the row's `Status` is `Accepted` everyone who opens the link sees the confirmation ("Accepted by <name> on <date>", from `Accepted by` and `Accepted on`) and the payment details, never the form or Reset. A second acceptance gets a 409: nothing is overwritten and no email goes out. This needs `notion_page_id` in `proposal.json` and `NOTION_TOKEN` in Vercel; without them the page falls back to the browser's own memory. To reopen a proposal, change its Status in Notion. Then offer to draft the send email in the client's language: one personal line, what the proposal covers, the link, "accept directly on the page".
+Once accepted, Notion is the source of truth: on load the page asks `GET /api/accept?proposal=<slug>`, and if the row's `Status` is `Accepted` everyone who opens the link sees the confirmation ("Accepted by" plus the name and date, from `Accepted by` and `Accepted on`) and the payment details, never the form or Reset. A second acceptance gets a 409: nothing is overwritten and no email goes out. This needs `notion_page_id` in `proposal.json` and `NOTION_TOKEN` in Vercel; without them the page falls back to the browser's own memory. To reopen a proposal, change its Status in Notion. Then offer to draft the send email in the client's language: one personal line, what the proposal covers, the link, "accept directly on the page".
 
 ## Deploy budget
 
