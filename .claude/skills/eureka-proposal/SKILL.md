@@ -19,6 +19,7 @@ Talk to the user in their language. Write the proposal in the client's language 
 - `references/playbook.md`: structure, design defaults, prices and wording. Read it before step 3.
 - `data/team.json`, `data/company.json`: shared team, bank accounts, terms. Don't edit per proposal.
 - Never edit `proposals/federico-gonzalez/` (hand-built, already shared).
+- The skill's Notion copy syncs with `python3 scripts/notion-skills.py status|push|pull` (Notion Skills API, needs `NOTION_API_KEY`). Push after editing the skill here; pull edits made in Notion.
 - `proposals/cozmicgo/`: the reference proposal (live at `proposals.eureka.ceo/cozmicgo`). Read its `proposal.json` before writing a new one. Don't edit it unless the user asks.
 
 ## Reference proposal: CozmicGo
